@@ -1,0 +1,33 @@
+.personal-folio.cover-layout {display:grid;grid-template-columns:minmax(0,1fr);max-width:720px;margin-inline:auto;gap:12px;padding:12px}
+.personal-folio .planner-cover {min-height:clamp(300px,44vw,480px);border-radius:0}
+.personal-folio .cover-frame h2 {font-size:calc(clamp(36px,6vw,72px) * var(--heading-scale))}
+.personal-folio .cover-controls {padding-inline:6px}
+.personal-folio .cover-controls form label {display:grid;gap:4px}
+.personal-folio .cover-controls form input:not([type=file]) {min-height:44px;border:1px solid var(--quiet-rule);padding:6px;background:var(--rail)}
+.profile-spread {max-width:920px;margin-inline:auto}
+.profile-spread .profile-card {border-inline-end:1px solid var(--line);padding-inline-end:12px}
+.profile-spread .profile-avatar {width:112px;height:112px}
+.profile-privacy {padding:8px;border-inline-start:3px solid var(--quiet-rule);background:var(--blue)}
+.profile-section {padding:8px 0 12px;border-top:1px solid var(--line);min-width:0}
+.profile-section .details-grid {margin-top:6px}
+.profile-spread .text-button {min-height:44px}
+.personal-dialog {margin:auto;width:min(620px,calc(100vw - 24px));max-height:85dvh;color:var(--ink)}
+.personal-dialog::backdrop {background:#18293c76}
+.personal-dialog>.actions {background:var(--paper);padding-block:8px}
+.profile-preview-content {margin:10px 0}
+.profile-preview-content section {padding-block:7px;border-bottom:1px solid var(--line)}
+.profile-preview-content h3 {font-weight:750}
+.account-spread {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px;align-items:start;max-width:940px}
+.account-spread .ai-note {grid-column:1/-1}
+.ai-note {max-width:740px}
+.ai-note .art {float:right;width:70px;margin:8px}
+.ai-note .actions {margin-top:12px}
+@media (max-width:760px) {
+  .account-spread,.profile-spread.profile-layout {grid-template-columns:minmax(0,1fr)}
+  .profile-spread .profile-card {border-inline-end:0}
+}
+@media print {
+  .personal-folio.cover-layout,.profile-spread.profile-layout {display:block;padding:0;border:0;box-shadow:none}
+  .personal-folio .planner-cover {min-height:78vh}
+  .profile-spread .profile-section {break-inside:avoid}
+}

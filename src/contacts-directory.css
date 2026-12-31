@@ -1,0 +1,23 @@
+.contacts-spread {display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,34%);gap:16px;align-items:start}
+.contact-directory .directory-filters {grid-template-columns:repeat(2,minmax(0,1fr))}
+.contact-directory .search-field {grid-column:1/-1}
+.contact-directory .directory-head .actions {flex-wrap:wrap}
+.address-row {display:flex;align-items:center;justify-content:space-between;gap:5px;padding:4px 6px;border-bottom:1px solid var(--line)}
+.address-row:last-child {border-bottom:0}
+.address-row .contact-name {min-width:0;flex:1;min-height:44px;overflow-wrap:anywhere}
+.address-row .contact-name[aria-pressed=true] {color:var(--action);background:var(--blue)}
+.address-row>.icon {width:44px;height:44px}
+.contact-detail {display:grid;gap:10px;overflow-wrap:anywhere}
+.contact-detail .details-grid {grid-template-columns:1fr}
+.contact-detail .text-button {justify-self:start;min-height:44px}
+.contact-confirm {margin:auto;max-width:min(420px,calc(100vw - 24px));color:var(--ink)}
+.contact-confirm::backdrop {background:#18293c76}
+.contact-confirm .actions {margin-top:14px}
+.contact-editor-footer {background:var(--paper);border-top:1px solid var(--line);padding-block:7px}
+.contact-optional summary {cursor:pointer;min-height:44px;padding:9px 0;font-weight:750}
+.contact-optional .fields {margin-bottom:8px}
+@media (max-width:900px) {
+  .contacts-spread {display:block}
+  .contact-detail,.contacts-has-selection .contact-directory {display:none}
+  .contacts-has-selection .contact-detail {display:grid}
+}

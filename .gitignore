@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env*
+!.env.example
+playwright-report/
+test-results/
+/local-audio/
+/.taste-skill/
+/visual-review/
+/Little Days Design Review/

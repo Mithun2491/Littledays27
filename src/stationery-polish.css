@@ -1,0 +1,140 @@
+/* In-flow navigation and tools. Modal sheets remain in the browser top layer. */
+.app .sidebar {position:static;height:auto;overflow:visible;align-self:stretch}
+.app .topbar .mobile-menu {display:inline-grid;width:44px;height:44px}
+.planner-breadcrumb {min-width:0}
+.planner-breadcrumb ol {margin:0;padding:0;list-style:none}
+.planner-breadcrumb a {display:inline-flex;align-items:center;min-height:44px}
+.planner-breadcrumb a:hover {text-decoration:underline;text-underline-offset:.18em}
+.app .bottom-nav {position:static}
+.app:not([data-screen=overview]) .workspace {padding-bottom:0}
+.app .contact-editor-footer,.app .personal-dialog>.actions {position:static}
+.app .appearance-controls :is(input,select,button) {scroll-margin-top:12px}
+.app .notes-workspace .note-dock {position:static;display:block}
+.app .notes-page-details {padding-bottom:0}
+.app[data-screen=notes] .planner-endpaper {margin-bottom:0}
+.app .notes-studio .note-library.library-open {position:static;max-height:none}
+@media screen and (max-width:1120px) {
+  .app .notes-workspace {display:flex;flex-direction:column;gap:9px}
+  .app .notes-workspace .note-dock {order:-1;width:100%}
+  .app .notes-workspace .note-stage-layout,.app .notes-workspace .notes-page-details {width:100%}
+  .app .note-mode-context {max-height:none}
+}
+@media (max-width:430px) {
+  .topbar .edition {display:none}
+}
+@media (max-width:760px) {
+  .app :is(.content:has(.notes-studio),.content:has(.journal-spread))>.page-heading>.secondary {display:none}
+}
+@media print {
+  .app .notes-workspace {display:block}
+}
+
+/* Book and paper details belong to the content they frame. */
+.app .personal-folio .planner-cover {
+  min-height:0;
+  aspect-ratio:3 / 2;
+  background-position:center;
+  background-size:contain;
+  background-repeat:no-repeat;
+  background-color:#f5e8dc;
+}
+.app .personal-folio .cover-frame {padding:clamp(8px,3vw,22px)}
+.app .personal-folio .cover-photo {width:clamp(52px,10vw,140px)}
+.app .home-illustration {mix-blend-mode:multiply}
+.app .home-illustration .art {mask-image:radial-gradient(ellipse 64% 59% at 50% 50%,#000 61%,transparent 99%)}
+.app :is(.selected-date-agenda,.contact-detail,.daily-masthead) {position:relative;isolation:isolate}
+.app :is(.selected-date-agenda,.contact-detail,.daily-masthead)::after {
+  content:'';
+  position:absolute;
+  z-index:-1;
+  inset:auto 0 0 auto;
+  width:min(48%,185px);
+  height:clamp(42px,9vw,95px);
+  background:url('/cover.webp') right 100% / contain no-repeat;
+  mask-image:radial-gradient(ellipse at right bottom,#000 52%,transparent 79%);
+  opacity:.36;
+  pointer-events:none;
+}
+.app[data-theme="1"] :is(.selected-date-agenda,.contact-detail,.daily-masthead)::after {opacity:.43}
+.app[data-screen=calendar] .date-spread .calendar-date.weekend {background:color-mix(in srgb,var(--blush) 24%,var(--paper))}
+.app[data-screen=calendar] .date-spread .calendar-date.cal-selected {background:color-mix(in srgb,var(--blue) 49%,var(--paper));box-shadow:inset 0 0 0 2px var(--action)}
+.app .date-spread .calendar-date {border-top-color:var(--edge)}
+.app .note-paper::after {
+  content:'';
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:radial-gradient(circle at 39% 62%,currentColor .5px,transparent .8px) 0 0 / 7px 9px,
+    radial-gradient(circle at 57% 30%,currentColor .35px,transparent .75px) 2px 3px / 11px 13px;
+  opacity:.09;
+}
+.app .daily-timeline .timeline-entry {border-color:color-mix(in srgb,var(--muted) 25%,var(--paper))}
+
+/* Common control states use the theme's ink, paper, focus and action. */
+.app :is(button,summary,select):focus-visible {outline:2px solid var(--focus);outline-offset:3px}
+.app button:not(:disabled):hover {filter:brightness(1.045)}
+.app button:not(:disabled):active {filter:brightness(.94)}
+.app select {
+  border-radius:9px;
+  padding:7px 11px;
+  background:var(--rail);
+  color:var(--ink);
+}
+.app select:hover {border-color:var(--action);background-color:var(--soft)}
+@supports (appearance:base-select) {
+  .app select,.app select::picker(select) {appearance:base-select}
+  .app select::picker(select) {
+    background:var(--paper);color:var(--ink);border:1px solid var(--quiet-rule);
+    border-radius:9px;padding:4px;box-shadow:0 8px 24px #14263e26;
+  }
+  .app select option {padding:6px 8px;border-radius:4px}
+  .app select option:is(:hover,:checked) {background:var(--blue);color:var(--action)}
+  .app select:open {outline:2px solid var(--focus);outline-offset:2px}
+}
+.app details>summary {list-style:none;cursor:pointer}
+.app details>summary::-webkit-details-marker {display:none}
+.app details>summary::after {
+  content:'';display:inline-block;width:7px;height:7px;margin-inline:10px 2px;margin-block-end:2px;
+  border-inline-end:1.5px solid currentColor;border-block-end:1.5px solid currentColor;
+  transform:rotate(45deg);
+}
+.app details[open]>summary::after {transform:rotate(225deg)}
+.app :is(.confirmation-dialog,.task-move-dialog,.personal-dialog,.sticker-preview) {border-radius:11px 15px 15px 9px;box-shadow:0 14px 46px #15233954}
+@media (prefers-reduced-motion:no-preference) {
+  .app details>summary::after {transition:transform 180ms ease-out}
+  @supports (interpolate-size:allow-keywords) {
+    .app details {interpolate-size:allow-keywords}
+    .app details::details-content {height:0;overflow:clip;transition:height 180ms ease-out,content-visibility 180ms allow-discrete}
+    .app details[open]::details-content {height:auto}
+  }
+  .app dialog[open] {animation:stationery-dialog-in 180ms ease-out both}
+  .app dialog[open]::backdrop {animation:stationery-backdrop-in 180ms ease-out both}
+  .app .navigation-dialog[open] {animation:stationery-sheet-in 190ms ease-out both}
+}
+@keyframes stationery-dialog-in {from {opacity:0;transform:translateY(7px)} to {opacity:1;transform:none}}
+@keyframes stationery-backdrop-in {from {opacity:0} to {opacity:1}}
+@keyframes stationery-sheet-in {from {opacity:0;transform:translateX(-18px)} to {opacity:1;transform:none}}
+
+.app .page-heading h1:focus-visible,
+.app .date-context h2:focus-visible {
+  outline:0;
+  text-decoration:underline var(--focus) 2px;
+  text-underline-offset:.16em;
+}
+.app[data-theme="1"] .art:not(.art--mount) {mix-blend-mode:screen}
+.app[data-theme="1"][data-screen=overview] .home-illustration .art {
+  filter:none;
+  mix-blend-mode:multiply;
+}
+.app .daily-timeline .timeline-hour input:not(:focus) {
+  border-color:transparent;
+  border-bottom-color:var(--line);
+  border-radius:0;
+  background:transparent;
+}
+.app .daily-reflect>section {box-shadow:none;border-radius:0}
+.app .daily-reflect>section:has(.daily-notes) {
+  background:var(--paper) repeating-linear-gradient(0deg,transparent 0 26px,var(--line) 26px 27px);
+}
+.workspace {min-height:100dvh}

@@ -1,0 +1,48 @@
+.workspace {
+  display:flex;
+  flex-direction:column;
+}
+.workspace>.content {flex:1;margin-block:0}
+.planner-endpaper {
+  position:relative;
+  isolation:isolate;
+  flex:none;
+  width:calc(100% - 2 * clamp(16px,3vw,43px));
+  max-width:1304px;
+  min-height:clamp(64px,8vw,110px);
+  align-self:center;
+  overflow:hidden;
+  border-radius:8px 8px 0 0;
+  background:color-mix(in srgb,var(--endpaper-tint) 68%,var(--paper));
+}
+.planner-endpaper .endpaper-wash {
+  position:absolute;
+  inset:0;
+}
+.planner-endpaper .endpaper-wash::before {
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,var(--endpaper-tint),transparent 72%),var(--endpaper-image) var(--endpaper-position)/cover no-repeat;
+  opacity:.44;
+}
+.planner-endpaper[data-edge=start] .endpaper-wash::before {
+  background-image:linear-gradient(270deg,var(--endpaper-tint),transparent 72%),var(--endpaper-image);
+}
+.app[data-theme="1"] .planner-endpaper .endpaper-wash::before {opacity:.29}
+.app[data-screen=overview] .workspace>.content {display:flex;flex-direction:column}
+.home-planner {display:flex;flex-direction:column;flex:1;width:100%}
+.home-planner .home-endnotes {margin-bottom:19px}
+.home-planner .dashboard-bottom {margin-top:auto}
+@media (max-width:760px) {
+  .app:not([data-screen=overview]) .workspace {padding-bottom:calc(55px + env(safe-area-inset-bottom))}
+  .app:not([data-screen=overview]) .workspace>.content {padding-bottom:22px}
+  .planner-endpaper {width:calc(100% - 24px)}
+}
+@media screen and (max-width:1120px) {
+  .app[data-screen=notes] .planner-endpaper {margin-bottom:52px}
+}
+@media print {
+  .workspace,.app[data-screen=overview] .workspace>.content {display:block;padding-bottom:0}
+  .planner-endpaper {display:none}
+}

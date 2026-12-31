@@ -1,0 +1,45 @@
+@property --progress {
+  syntax:'<percentage>';
+  inherits:false;
+  initial-value:0%;
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  .app :is(button,a,.checkmark,.habit-state,.calendar-date) {transition:background-color 120ms ease-out,color 120ms ease-out,border-color 120ms ease-out,box-shadow 120ms ease-out}
+  .app .clock {transition:--progress 180ms ease-out}
+  .app :is(.section-loading,.sticker-placement-status) {animation:planner-feedback-in 140ms ease-out}
+}
+
+@keyframes planner-feedback-in {
+  from {opacity:.84}
+  to {opacity:1}
+}
+
+.feedback-fade {min-width:0;max-width:100%}
+.note-stage-layout .note-paper-label {grid-column:1;grid-row:1;z-index:2;justify-self:end;align-self:start;pointer-events:none;margin:8px 10px;padding:2px 5px;background:var(--paper);color:var(--muted);font-size:.82em;text-align:end;max-width:45%;overflow-wrap:anywhere}
+@media print {
+  .feedback-fade {opacity:1!important;visibility:visible!important;filter:none!important}
+}
+
+/* Shared control finish. Scrollbars remain discoverable and scroll regions retain their size. */
+:root,.app * {scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--muted,#526474) 60%,transparent) transparent}
+.app :is(.primary,.secondary,.icon.bordered) {border-radius:9px}
+.app .icon svg {stroke-width:1.75}
+.app .icon.bordered {background:color-mix(in srgb,var(--paper) 80%,var(--soft))}
+.app .primary {box-shadow:0 1px 2px #15233924}
+.app :is(.secondary,.icon.bordered):hover:not(:disabled) {background:var(--blue);color:var(--action)}
+.app .nav-group a:hover {background:var(--soft)}
+.task-move-dialog {
+  margin:auto;
+  width:min(440px,calc(100vw - 24px));
+  color:var(--ink);
+  max-height:85dvh;
+  border-color:var(--quiet-rule);
+}
+.task-move-dialog::backdrop {background:#18293c85}
+.task-move-dialog input[type=date] {display:block;width:100%;min-height:44px;padding:6px 9px;border:1px solid var(--quiet-rule);border-radius:8px;background:var(--rail)}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .app :is(.primary,.secondary,.icon.bordered,.sticker-choose) {transition:background-color 140ms ease,color 140ms ease,box-shadow 140ms ease,transform 140ms ease}
+  .app :is(.primary,.secondary,.icon.bordered):hover:not(:disabled) {transform:translateY(-1px)}
+  .app .sticker-choose:hover {transform:translateY(-2px)}
+}

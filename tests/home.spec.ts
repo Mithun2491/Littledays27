@@ -1,0 +1,43 @@
+import {expect,test} from '@playwright/test'
+
+test('Home ranks the selected day using Chennai time and shared planner records',async ({page})=>{
+  await page.clock.setFixedTime(new Date('2027-01-04T20:30:00Z'))
+  await page.goto('/#daily-planner/2027-01-05')
+  await page.getByRole('textbox',{name:'New priority'}).fill('Prepare the appointment notes')
+  await page.getByRole('button',{name:'Add priority',exact:true}).click()
+  async function appoint(title:string,time:string,date?:string) {
+    await page.getByRole('button',{name:'Add event',exact:true}).click()
+    await page.getByLabel('Event title').fill(title)
+    await page.getByRole('combobox',{name:'Type',exact:true}).selectOption('appointment')
+    await page.getByLabel('Time (IST)').fill(time)
+    if(date) await page.getByLabel('Event date').fill(date)
+    await page.getByRole('button',{name:'Save entry'}).click()
+  }
+  await appoint('Evening appointment','18:30')
+  await appoint('Morning appointment','08:30')
+  await appoint('Past appointment','01:00')
+  await appoint('Tomorrow appointment','07:30','2027-01-06')
+  await page.goto('/#overview')
+  await expect(page.getByRole('heading',{name:'Good morning.',exact:true})).toBeVisible()
+  await expect(page.locator('.home-letterhead time')).toHaveText('Tuesday, January 5, 2027')
+  const appointment=page.getByRole('region',{name:'Next appointment'})
+  await expect(appointment).toContainText('Morning appointment')
+  await expect(appointment).toContainText('08:30 IST')
+  const priority=page.getByRole('checkbox',{name:'Prepare the appointment notes'})
+  for(const width of [320,375,430,1440]) {
+    await page.setViewportSize({width,height:740})
+    await expect(appointment).toBeInViewport({ratio:1})
+    await expect(priority).toBeInViewport({ratio:1})
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+  }
+  await priority.check()
+  await page.getByRole('button',{name:'Next day',exact:true}).click()
+  await expect(page.getByLabel('Jump to date')).toHaveValue('2027-01-06')
+  await expect(appointment).toContainText('Tomorrow appointment')
+  await expect(priority).toHaveCount(0)
+  await expect(page.locator('.home-letterhead time')).toHaveText('Tuesday, January 5, 2027')
+  await page.getByRole('button',{name:'Today',exact:true}).click()
+  await page.getByRole('link',{name:'Open daily plan'}).click()
+  await expect(page).toHaveURL(/#daily-planner\/2027-01-05$/)
+  await expect(priority).toBeChecked()
+})

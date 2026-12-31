@@ -1,0 +1,195 @@
+.home-planner {max-width:1020px;margin-inline:auto;--home-gutter:clamp(16px,3vw,40px)}
+.home-letterhead {display:grid;grid-template-columns:minmax(0,1fr) clamp(110px,20%,210px);align-items:center;min-height:138px;gap:10px;padding:15px var(--home-gutter);border-block-start:3px double var(--quiet-rule);background:var(--paper)}
+.home-letterhead h1 {font-size:calc(clamp(34px,5vw,62px) * var(--heading-scale));overflow-wrap:anywhere;margin-block:3px 7px}
+.home-letterhead .kicker,.home-plan-band .kicker {color:var(--muted)}
+.home-zone {white-space:nowrap}
+.home-illustration {align-self:stretch;display:flex;align-items:end;justify-content:end;background:var(--blue) url('/banner.webp') 75% 58%/cover no-repeat;border:1px solid var(--line);min-height:92px}
+.home-illustration .art {width:clamp(46px,5vw,70px);margin:0 5px -5px 0}
+.home-day {background:var(--paper);border-block-end:1px solid var(--quiet-rule)}
+.home-plan-band {display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;padding:12px var(--home-gutter);background:var(--blue);border-block:1px solid var(--quiet-rule)}
+.home-plan-band h2 {font-size:calc(clamp(22px,3vw,36px) * var(--heading-scale))}
+.home-stream-row {display:grid;grid-template-columns:minmax(125px,28%) minmax(0,1fr);gap:8px 15px;align-items:baseline;margin-inline:var(--home-gutter);padding-block:13px}
+.home-stream-row h2,.home-index h2 {font-size:calc(24px * var(--heading-scale))}
+.home-appointment-name {font-weight:750;font-size:1.1em;overflow-wrap:anywhere}
+.home-priority-list {list-style:none;padding:0;margin:0}
+.home-priority-list label {display:flex;align-items:center;gap:9px;min-height:44px;cursor:pointer;overflow-wrap:anywhere}
+.home-priority-list input {width:18px;height:18px;flex:none;accent-color:var(--action)}
+.home-plan-actions {display:flex;flex-wrap:wrap;gap:0 18px}
+.home-plan-actions .text-button {min-height:44px}
+.home-worklist {padding:16px var(--home-gutter) 20px}
+.home-worklist .leaf-heading button,.home-worklist .delete {width:44px;height:44px}
+.home-worklist .checklist label {min-height:44px}
+.home-endnotes {display:grid;grid-template-columns:minmax(145px,26%) minmax(0,1fr);gap:20px;padding:16px var(--home-gutter) 22px}
+.home-focus .focus {padding:0;background:transparent;border:0;box-shadow:none}
+.home-focus .focus .panel-head {margin:0}
+.home-focus .focus h2 {font-size:calc(22px * var(--heading-scale))}
+.home-focus .focus-actions {flex-wrap:wrap}
+.home-index .dashboard-module-links {grid-template-columns:repeat(2,minmax(0,1fr));margin-top:9px}
+.home-index .dashboard-module-links>a {min-height:50px}
+.home-index .dashboard-module-links small {white-space:normal;overflow-wrap:anywhere}
+
+@media (max-width:760px) {
+  .home-planner {--home-gutter:12px}
+  .home-letterhead {grid-template-columns:minmax(0,1fr) 60px;min-height:0;padding-block:10px}
+  .home-illustration {background:none;border:0;min-height:0;align-items:center}
+  .home-illustration .art {margin:0}
+  .home-stream-row {display:block;padding-block:9px}
+  .home-stream-row h2 {margin-bottom:3px}
+  .home-endnotes {grid-template-columns:minmax(0,1fr)}
+  .home-focus .focus {display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:5px 12px}
+  .home-focus .panel-head,.home-focus .module-link,.home-focus [role=status] {grid-column:1/-1}
+  .home-focus .clock {width:75px;margin:0}
+  .home-focus .clock strong {font-size:19px}
+  .home-focus .clock span {font-size:6px}
+}
+@media (max-width:360px) {
+  .home-index .dashboard-module-links {grid-template-columns:1fr}
+  .home-planner .date-controls {gap:4px}
+  .home-planner .date-controls .secondary {padding-inline:8px}
+}
+
+/* Home's full-width illustrated cover meets the bound day spread. */
+.app[data-screen=overview] .workspace {background:color-mix(in srgb,var(--paper) 63%,var(--bg))}
+.app[data-screen=overview][data-theme="0"] .workspace {background:#eee8de}
+.app[data-screen=overview][data-theme="1"] .workspace {background:#1f2b3c}
+.home-planner {max-width:1140px;--folio-rule:color-mix(in srgb,var(--muted) 32%,var(--paper));--folio-facing:color-mix(in srgb,var(--peach) 30%,var(--paper))}
+.home-folio {overflow:hidden;border:1px solid var(--folio-rule);border-radius:11px 14px 14px 7px;background:var(--paper);box-shadow:0 4px var(--folio-facing),0 5px var(--folio-rule),0 13px 25px #172b4526}
+.home-letterhead {position:relative;isolation:isolate;display:flex;align-items:center;min-height:230px;padding:22px var(--home-gutter);border:0;background:#e3edf1 url('/banner.webp') center 53%/cover no-repeat;color:#172d49}
+.home-letterhead::before {content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#fff8eaf7 1%,#fff8eac9 33%,#fff8ea00 79%);pointer-events:none}
+.app[data-scheme="dark"] .home-letterhead {color:#fff4e5}
+.app[data-scheme="dark"] .home-letterhead::before {background:linear-gradient(90deg,#203349 0%,#243953ed 33%,#26425b00 83%)}
+.home-letterhead>div:first-child {min-width:0;width:min(100%,670px);padding-inline-end:55px}
+.home-cover-label {font-family:var(--handwriting),var(--script-fallback),cursive;font-weight:var(--handwriting-weight);font-size:calc(25px * var(--handwriting-scale));line-height:1.12}
+.home-letterhead .muted {color:#334b63}
+.app[data-scheme="dark"] .home-letterhead .muted {color:#edf1f4}
+.home-letterhead h1 {font-size:calc(clamp(34px,5.3vw,76px) * var(--heading-scale));letter-spacing:calc(var(--heading-spacing) - .024em);margin-block:4px 9px;text-wrap:balance}
+.app[data-heading-script="true"] .home-planner h1,.app[data-heading-script="true"] .home-planner h2 {font-family:"Instrument Serif",var(--script-fallback),serif;font-weight:400}
+.home-letterhead h1:focus-visible {outline:0;text-decoration:underline 2px;text-underline-offset:.14em}
+.home-illustration {position:absolute;inset:auto 4% 0 auto;align-self:auto;min-height:0;background:none;border:0;pointer-events:none}
+.home-illustration .art,.app[data-theme="1"] .home-illustration .art {width:clamp(91px,13vw,173px);margin:0;mix-blend-mode:multiply;filter:none}
+.home-day {display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,.86fr);border:0}
+.home-daily-leaf {min-width:0;padding-bottom:8px}
+.home-plan-band {margin-inline:var(--home-gutter);padding:13px 0;background:none;border:0}
+.home-appointment {padding-inline:10px;background:color-mix(in srgb,var(--blush) 58%,var(--paper));border:0}
+.home-worklist {min-width:0;margin-inline:var(--home-gutter);padding:4px 0}
+.home-endnotes {margin-top:22px;padding-inline:var(--home-gutter)}
+@media (max-width:760px) {
+  .home-letterhead {min-height:144px;padding:13px var(--home-gutter);background-position:65% center}
+  .home-letterhead::before {background:linear-gradient(90deg,#fff8eaf7 7%,#fff8ead1 53%,transparent 100%)}
+  .app[data-scheme="dark"] .home-letterhead::before {background:linear-gradient(90deg,#203349 6%,#243953e8 55%,#26425b00 100%)}
+  .home-letterhead h1 {font-size:calc(clamp(32px,8.5vw,47px)*var(--heading-scale));margin-bottom:5px}
+  .home-letterhead .muted {font-size:.85em}
+  .home-cover-label {font-size:calc(19px * var(--handwriting-scale))}
+  .home-illustration {inset:auto 1% -2px auto}
+  .home-illustration .art,.app[data-theme="1"] .home-illustration .art {width:78px}
+  .home-day {display:block}
+  .home-plan-band {padding-block:9px}
+  .home-endnotes {margin-top:16px}
+}
+
+/* The planning card and supporting cards share a paper texture. */
+.home-planner .home-day {
+  --home-grain:radial-gradient(circle at 40% 61%,color-mix(in srgb,var(--muted) 9%,transparent) .42px,transparent .72px);
+  grid-template-columns:minmax(0,1fr) minmax(230px,31%);
+  align-items:start;
+}
+.home-planner .home-focus .focus {display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:center}
+.home-planner .home-focus .panel-head,.home-planner .home-focus .module-link,.home-planner .home-focus [role=status] {grid-column:1/-1}
+.home-planner .home-focus .clock {width:80px;margin:0;justify-self:center}
+.home-planner .home-focus .clock strong {font-size:20px}
+.home-planner .home-focus .clock span {font-size:6px}
+.home-planner .home-focus .focus-actions {justify-content:center}
+.home-planner .home-focus .primary {max-width:100%;white-space:normal}
+.home-planner .home-index {padding-top:13px;position:relative;isolation:isolate}
+.home-planner .home-index::before {
+  content:'';
+  position:absolute;
+  z-index:-1;
+  inset:5px 0 auto auto;
+  width:72px;
+  height:40px;
+  background:url('/cover.webp') right top/160px auto no-repeat;
+  mask-image:radial-gradient(ellipse at right top,#000 42%,transparent 77%);
+  opacity:.64;
+  pointer-events:none;
+}
+.home-planner .home-contents summary {display:flex;align-items:center;justify-content:space-between;gap:9px;min-height:44px;font-weight:750;color:var(--action);padding-inline:5px}
+.home-planner .home-contents a {display:flex;align-items:center;gap:9px;min-height:44px;padding:4px 6px 4px 12px;border-radius:6px;color:var(--ink)}
+.home-planner .home-contents a svg {flex:none;color:var(--action)}
+.home-planner .home-contents a small {display:block;color:var(--muted);overflow-wrap:anywhere}
+.home-planner .home-contents a:hover,.home-planner .home-contents summary:hover {background:var(--soft)}
+@media (max-width:830px) {
+  .home-planner .home-day {display:block}
+  }
+
+/* Shape and spacing separate the Home cards; the hero remains an independent cover. */
+.home-folio {border:0;background:none;box-shadow:none}
+.home-letterhead {border-radius:11px 14px 14px 7px}
+.home-planner .home-day {
+  gap:clamp(12px,2vw,24px);
+  margin-top:16px;
+  border:0;
+  background:none;
+}
+.home-planner .home-daily-leaf {
+  border-radius:18px;
+  padding-bottom:16px;
+  background:var(--home-grain) 0 0 / 7px 9px,var(--paper);
+  box-shadow:0 5px 18px color-mix(in srgb,var(--ink) 9%,transparent);
+}
+.home-planner :is(.home-plan-band,.home-stream-row,.home-worklist,.home-worklist .checklist li,.home-priority-list li+li) {border:0}
+.home-planner .home-plan-band {padding-bottom:6px}
+.home-planner .home-appointment {border-radius:12px;padding:10px 12px}
+.home-planner .home-endnotes {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:12px;
+  margin:0;
+  padding:0;
+  border:0;
+  background:none;
+  box-shadow:none;
+}
+.home-planner .home-focus {
+  border:0;
+  border-radius:24px 24px 16px 16px;
+  padding:13px 15px;
+  background:color-mix(in srgb,var(--blue) 68%,var(--paper));
+}
+.home-planner .home-index {
+  padding:13px 15px;
+  border-radius:16px;
+  background:var(--home-grain) 0 0 / 7px 9px,var(--folio-facing);
+}
+.home-planner .home-index::before {inset:5px 8px auto auto;border-radius:8px}
+.home-planner .home-contents details {border:0;margin-top:5px}
+.home-planner .home-contents summary {border-radius:8px;background:color-mix(in srgb,var(--soft) 62%,transparent)}
+.home-planner .home-contents details[open]>summary {background:color-mix(in srgb,var(--blue) 64%,transparent)}
+.home-planner .home-contents summary:hover,.home-planner .home-contents a:hover {background:var(--blue)}
+@media (max-width:830px) {
+  .home-planner .home-endnotes {margin-top:12px}
+}
+
+@media screen {
+  .app[data-seasonal=true] .home-letterhead {background-image:var(--theme-wallpaper);background-position:65% 39%;color:var(--ink)}
+  .app[data-seasonal=true] .home-letterhead::before {
+    background:linear-gradient(90deg,var(--paper) 0%,color-mix(in srgb,var(--paper) 88%,transparent) 35%,transparent 80%);
+  }
+  .app[data-seasonal=true] .home-letterhead .muted {color:var(--muted)}
+  .app[data-seasonal=true] .home-illustration {display:none}
+}
+
+@media screen {
+  .app .home-photo-cover {
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:0;
+    padding:0;background:var(--paper);color:var(--ink);overflow:hidden;
+  }
+  .app .home-photo-cover::before {display:none}
+  .app .home-photo-cover > div:first-child {width:auto;padding:16px var(--home-gutter)}
+  .app .home-photo-cover .muted {color:var(--muted)}
+  .home-cover-artwork {display:block;width:100%;height:auto}
+  @media (max-width:760px) {
+    .app .home-photo-cover {grid-template-columns:minmax(0,1fr)}
+    .home-cover-artwork {grid-row:1}
+  }
+}
