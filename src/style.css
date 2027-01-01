@@ -320,3 +320,24 @@ fieldset input {display:block;width:100%;accent-color:var(--action)}
 .blackpink-audio-file p {overflow-wrap:anywhere}
 .blackpink-transport {display:flex;flex-wrap:wrap;gap:8px}
 .blackpink-transport input {flex:1;min-width:80px}
+
+.plan-ai {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:16px;align-items:start}
+.plan-ai > section {border-radius:18px;min-width:0}
+.plan-ai fieldset {min-width:0}
+.plan-ai-hours {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:8px}
+.plan-ai-hours label {display:grid;gap:4px}
+.plan-ai-hours input {width:100%;min-width:0;min-height:44px;padding:6px;background:var(--rail);color:var(--ink);border:1px solid var(--edge)}
+.plan-ai-list {display:grid;gap:6px;margin:6px 0;padding:0;list-style:none}
+.plan-ai-list li {padding:6px 8px;border-radius:9px;background:var(--soft);overflow-wrap:anywhere}
+.plan-ai-list small {display:block}
+.plan-ai-list .check-label {min-height:44px}
+
+.assistant-modes {max-width:100%;flex-wrap:wrap}
+.assistant-modes button {min-height:44px;white-space:normal}
+.breakdown-picker {display:grid;gap:5px}
+.breakdown-picker select {width:100%;min-width:0;min-height:44px;padding:6px;background:var(--rail);color:var(--ink);border:1px solid var(--edge)}
+.assistant-feature {max-width:760px;border-radius:18px}
+.assistant-feature label {display:grid;gap:5px}
+.assistant-feature .check-label {display:flex}
+.assistant-feature :is(input:not([type=checkbox]),select) {width:100%;min-width:0;min-height:44px;padding:6px;background:var(--rail);color:var(--ink);border:1px solid var(--edge)}
+.assistant-preview {padding:12px;border-radius:12px;background:var(--soft);overflow-wrap:anywhere}

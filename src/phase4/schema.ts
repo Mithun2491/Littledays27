@@ -14,7 +14,9 @@ const photo=z.string().max(1900000).refine(value=>/^data:image\/(jpeg|png|webp);
 const month=z.string().regex(/^2027-(?:0[1-9]|1[0-2])$/)
 const taskStep=z.object({id,label:title,done:z.boolean(),date:maybeDate})
 export const taskSchema=z.object({id,label:title,done:z.boolean(),date:maybeDate,priority:z.enum(priorities).optional(),
-  category:title.optional(),deadline:maybeDate.optional(),repeat:z.enum(repeats).optional(),until:maybeDate.optional(),completedDates:z.array(date).optional(),excludedDates:z.array(date).optional()})
+  category:title.optional(),deadline:maybeDate.optional(),repeat:z.enum(repeats).optional(),until:maybeDate.optional(),completedDates:z.array(date).optional(),excludedDates:z.array(date).optional(),
+  parentTaskId:id.optional(),description:z.string().max(2000).optional(),estimatedMinutes:z.number().int().min(1).max(720).optional(),
+  scheduledTime:z.string().regex(/^(?:[01]\d|2[0-3]):[0-5]\d$/).optional(),completedOn:date.optional()})
 export const dailyStickerSchema=z.object({id,symbol:z.string().max(32),src:z.union([z.literal(''),photo]).optional(),label:title.optional()})
 export function phaseSchema(documentSchema:z.ZodType<JSONContent>):z.ZodType<Phase4> {
   return z.object({

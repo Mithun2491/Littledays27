@@ -23,3 +23,9 @@ Netlify installs dependencies using the npm lockfile. Planner routes use URL fra
 ## Music
 
 The Sounds collection ships with the catalog and browser upload controls. Local development recordings under `local-audio/` are excluded from Git and the production build.
+
+## Plan My Day
+
+Set `OPENROUTER_API_KEY` and `OPENROUTER_MODEL` in the server environment. For local development, use `.env.local` and restart Vite. The Vite development server serves `/api/ai/plan-day`; the `api/ai/plan-day.ts` function serves that route on Vercel. Keep the key out of `VITE_*` variables.
+
+Plan My Day uses sample data. Task Breakdown sends the selected task title and any available description, due date, or duration to `/api/ai/breakdown`. Neither endpoint has account checks. Enable the key only in a controlled development or preview environment until the endpoint has access and usage controls for public use.

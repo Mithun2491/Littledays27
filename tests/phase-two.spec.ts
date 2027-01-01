@@ -60,15 +60,14 @@ test('cover and profile persist, with private details omitted from print',async 
   await expect(preview).toContainText('Synthetic private detail')
 })
 
-test('account separates the workspace and the assistant explains its unavailable state',async ({page})=>{
+test('account separates the workspace and the assistant renders a sample day',async ({page})=>{
   await page.goto('/#account')
   await expect(page.getByRole('region',{name:'Sign-in session'})).toBeVisible()
   await expect(page.getByRole('region',{name:'Private browser workspace'})).toContainText('private emergency or medical details')
   await page.goto('/#ai-assistant/2027-01-05')
-  await expect(page.getByRole('heading',{name:'Coming soon to Little Days'})).toBeVisible()
-  await expect(page.getByText(/keys will stay on the server/)).toBeVisible()
-  await expect(page.getByRole('textbox')).toHaveCount(0)
-  await expect(page.getByRole('link',{name:'Open the plan for January 5'})).toHaveAttribute('href','#daily-planner/2027-01-05')
+  await expect(page.getByRole('heading',{name:'Plan my day'})).toBeVisible()
+  await expect(page.getByLabel('Date',{exact:true})).toHaveValue('2027-01-05')
+  await expect(page.getByRole('button',{name:'Generate plan'})).toBeEnabled()
 })
 
 test('contacts import, sort, paginate, filter, edit, flag duplicates, and delete',async ({page})=>{
