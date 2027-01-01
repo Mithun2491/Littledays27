@@ -294,6 +294,7 @@
     flex:1 1 100%;margin:0;padding-inline:6px;
   }
   .notes-workspace .note-stage-layout {padding:4px;border-radius:14px}
+  .notes-workspace .note-prose {font-size:max(16px,calc(16px * var(--body-scale)))}
   .notes-studio .notes-workspace input.notes-title {font-size:max(16px,calc(27px * var(--heading-scale)))}
   .notes-studio :is(.notes-meta input,.notes-meta select,.note-library input) {font-size:16px}
   .notes-meta label:has(input[type=file]) {flex:1 1 100%}

@@ -214,7 +214,7 @@ fieldset input {display:block;width:100%;accent-color:var(--action)}
   .bottom-nav a[aria-current=page] {color:var(--action);background:var(--blue);font-weight:800}
   .topbar {min-height:54px;padding-inline:12px}
   .topbar>div {gap:5px}
-  .content {padding:14px 12px 84px}
+  .content {padding:14px 12px 24px}
   .icon {width:44px;height:44px}
   .avatar {width:44px;height:44px}
   .primary,.secondary {min-height:44px}

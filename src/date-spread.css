@@ -81,7 +81,18 @@
   .date-spread .calendar-key {margin-top:12px}
   .date-spread .calendar-agenda-header {align-items:center}
   @media (max-width:520px) {
-    .date-spread .month-grid {gap:3px}
+    .date-spread .calendar-toolbar {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:8px}
+    .date-spread .calendar-toolbar :is(.segments,.date-controls) {grid-column:1/-1}
+    .date-spread .calendar-toolbar .segments {display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+    .date-spread .calendar-toolbar .segments button {padding-inline:3px}
+    .date-spread .calendar-toolbar > button {white-space:normal}
+    .date-spread .date-controls {display:grid;grid-template-columns:44px 44px minmax(0,1fr) auto;gap:4px}
+    .date-spread .date-controls .date-input {min-width:0;max-width:none}
+    .date-spread .date-controls .date-input input {width:100%;min-width:0;font-size:16px}
+    .date-spread .date-controls .secondary {padding-inline:8px}
+    .date-spread .month-grid {gap:2px}
+    .date-spread .calendar-month-tabs {gap:2px}
+    .date-spread .calendar-period {padding-inline:5px}
     .app .date-spread .calendar-date {border-radius:7px}
   }
 }

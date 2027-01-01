@@ -170,6 +170,15 @@
   .home-planner .home-endnotes {margin-top:12px}
 }
 
+@media screen and (max-width:520px) {
+  .home-planner .home-plan-band {display:grid;grid-template-columns:minmax(0,1fr)}
+  .home-planner .date-controls {display:grid;grid-template-columns:44px 44px minmax(0,1fr) auto}
+  .home-planner .date-input {min-width:0;max-width:none}
+  .home-planner .date-input input {width:100%;min-width:0;font-size:16px}
+  .home-planner .date-controls .secondary {padding-inline:8px}
+  .home-planner .home-appointment {display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+}
+
 @media screen {
   .app[data-seasonal=true] .home-letterhead {background-image:var(--theme-wallpaper);background-position:65% 39%;color:var(--ink)}
   .app[data-seasonal=true] .home-letterhead::before {
