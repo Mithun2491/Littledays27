@@ -1,16 +1,16 @@
 import {HappinessIndex} from './HappinessIndex'
 import {BlackpinkSounds} from './BlackpinkSounds'
-import {FeedbackFade} from './feedback/FeedbackFade'
+import {AssistantPage} from './AssistantPage'
 import {SectionLoading,FieldError} from './Interaction'
 import {lazy, Suspense, useEffect, useRef, useState, type CSSProperties} from 'react'
-import {ArrowLeft, ArrowRight, BookOpen, CalendarDays, ChevronRight, ClipboardList, Contact, Flag, Flower2, House, Image, LayoutGrid, ListTodo, Menu, NotebookPen, Palette, Sparkles, Timer, UserRound, Wallet, X} from 'lucide-react'
+import {ArrowLeft, BookOpen, CalendarDays, ChevronRight, ClipboardList, Contact, Flag, Flower2, House, Image, LayoutGrid, ListTodo, Menu, NotebookPen, Palette, Sparkles, Timer, UserRound, Wallet, X} from 'lucide-react'
 import type {User} from '@supabase/supabase-js'
 import {Check,RotateCcw} from 'lucide-react'
 import {effectiveWeight, fonts, fontWeights, typographyRoles, typographyVariables, usePreferences, type Font} from './preferences'
 import {plannerThemes, themes, themeVariables} from './theme'
 import {StationerySurface} from './Stationery'
 import {ambienceSounds, interactionSounds, previewSound, typingSounds, useSounds, type SoundCategory} from './sound'
-import {dateTitle, firstDate, isEdition, todayInEdition} from './calendar'
+import {firstDate, isEdition, todayInEdition} from './calendar'
 import {supabase} from './auth'
 import {PlannerProvider,usePlanner} from './planner-store'
 import {CoverPage, ProfilePage} from './PersonalPages'
@@ -174,7 +174,7 @@ export function App() {
         <FocusProvider>
         {authReady&&<ReminderBanner/>}
         {page==='Overview'?<Dashboard authReady={authReady} titleRef={title} coverArtwork={themes[prefs.theme]?.photoCover?themes[prefs.theme].wallpaper:undefined}/>:<>
-          <div className="page-heading"><div><h1 ref={title} tabIndex={-1}>{page}</h1>{page!=='Daily planner'&&page!=='Appearance'&&<p>{descriptions[page]??'This module is planned for a later release.'}</p>}</div><button className="secondary no-print" onClick={()=>navigate('Overview')}><ArrowLeft size={16}/> Overview</button></div>
+          <div className="page-heading"><div><h1 ref={title} tabIndex={-1}>{page}</h1>{page!=='Appearance'&&page!=='AI Assistant'&&page!=='Daily planner'&&<p>{descriptions[page]??'This module is planned for a later release.'}</p>}</div><button className="secondary no-print" onClick={()=>navigate('Overview')}><ArrowLeft size={16}/> Overview</button></div>
           {page==='Appearance'?<Appearance/>:page==='Account'?<div className="account-spread"><StationerySurface kind="stationery-sheet" className="account" aria-label="Sign-in session"><h2>Sign-in session</h2><p className="muted">{user?'Signed in with Google':'You are using the planner as a guest.'}</p>{user&&<p>{user.email}</p>}{supabase?<button className="primary" disabled={authBusy} onClick={accountAction}>{authBusy?'Connecting…':user?'Sign out':'Continue with Google'}</button>:<p className="muted">Google sign-in will be available once Supabase is configured.</p>}{authError&&<FieldError>{authError}</FieldError>}</StationerySurface>{authReady&&<PlannerBackup/>}</div>:
             ['Calendar','Daily planner','Cover','Profile','Contacts','Notes','Tasks','Focus',...phaseFourPages].includes(page)?(!authReady?<SectionLoading/>:
               page==='Calendar'?<CalendarPage date={routeDate} change={date=>{
@@ -187,11 +187,7 @@ export function App() {
               page==='Tasks'?<TasksPage date={routeDate}/>:page==='Focus'?<FocusPage/>:
               page==='Notes'?<Suspense fallback={<SectionLoading>Opening Notes Studio…</SectionLoading>}><NotesStudio/></Suspense>:
               <Suspense fallback={<SectionLoading>Opening {page.toLowerCase()}…</SectionLoading>}><ModulePage key={page+routeDate} page={page} date={routeDate}/></Suspense>):
-            <StationerySurface kind="agenda-sheet" className="ai-note stack">
-              <div><Art sprite={1}/><p className="kicker">Planning assistant</p><FeedbackFade><h2>Coming soon to Little Days</h2></FeedbackFade></div>
-              <p>The assistant is unavailable in this workspace. When the service is configured, its keys will stay on the server.</p>
-              <a className="secondary fit" href={'#daily-planner/'+routeDate}>Open the plan for {dateTitle(routeDate,{month:'long',day:'numeric'})} <ArrowRight size={16}/></a>
-            </StationerySurface>}
+            <AssistantPage date={routeDate}/>}
         </>}
         </FocusProvider>
         </PlannerProvider>

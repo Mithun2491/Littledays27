@@ -14,7 +14,7 @@ export type Contact = {
 export type Recurrence = 'none'|'daily'|'weekly'|'monthly'|'yearly'
 export type Event = {id:string; date:string; title:string; time:string; kind:'event'|'appointment'|'reminder'; repeat:Recurrence; until:string; reminder:string}
 export type DayItem = {id:string; label:string; done:boolean}
-export type Task = DayItem & {date:string; priority?:Priority; category?:string; deadline?:string; repeat?:Recurrence; until?:string; completedDates?:string[]; excludedDates?:string[]}
+export type Task = DayItem & {date:string; priority?:Priority; category?:string; deadline?:string; repeat?:Recurrence; until?:string; completedDates?:string[]; excludedDates?:string[]; parentTaskId?:string; description?:string; estimatedMinutes?:number; scheduledTime?:string; completedOn?:string}
 export type Day = {
   priorities:DayItem[]; habits:DayItem[]; notes:string; mood:string; water:number;
   schedule:Record<string,string>; photos:{id:string; src:string}[]; stickers:{id:string; symbol:string; src?:string; label?:string}[]

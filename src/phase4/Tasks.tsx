@@ -110,6 +110,7 @@ export function TasksPage({date}:{date:string}) {
   const lanes=['',...weekDates(week)]
   const [board,setBoard]=useState(false)
   const [editError,setEditError]=useState('')
+  const [addedUrgent,setAddedUrgent]=useState('')
   const [dragOver,setDragOver]=useState<string|null>(null)
   const categories=[...new Set(tasks.map(task=>task.category).filter(Boolean))].sort()
   function updateDraft(patch:Partial<Task>) {setDraft(previous=>previous?{...previous,...patch}:null);setEditError('')}
@@ -120,11 +121,15 @@ export function TasksPage({date}:{date:string}) {
     if(draft.until&&draft.until<draft.date) {setEditError('End recurrence on or after its first scheduled date.');return}
     const repeat=draft.date?draft.repeat??'none':'none'
     const label=draft.label.trim()
-    if(upsert({...draft,label,category:draft.category?.trim(),repeat,until:repeat==='none'?'':draft.until}))setDraft(null)
+    const newUrgent=draft.priority==='High'&&repeat==='none'&&!tasks.some(task=>task.id===draft.id)
+    if(upsert({...draft,label,category:draft.category?.trim(),repeat,until:repeat==='none'?'':draft.until})) {
+      setAddedUrgent(newUrgent?draft.id:'')
+      setDraft(null)
+    }
   }
   function schedule(id:string,nextDate:string) {
     change(id,task=>{
-      if(!nextDate)return {...task,date:'',repeat:'none',until:''}
+      if(!nextDate)return {...task,date:'',scheduledTime:undefined,repeat:'none',until:''}
       return {...task,date:nextDate,until:task.until&&task.until<nextDate?nextDate:task.until}
     })
   }
@@ -136,10 +141,11 @@ export function TasksPage({date}:{date:string}) {
   }
   function taskRow(task:Task,occurrence:string,compact=false) {
     const completed=taskDone(task,occurrence)
+    const parent=task.parentTaskId?tasks.find(item=>item.id===task.parentTaskId):undefined
     return <li className="module-row task-row task-card" key={task.id} draggable onDragStart={event=>{event.dataTransfer.setData(taskMime,task.id);event.dataTransfer.effectAllowed='move'}}>
       <div className="module-row-main"><label className="check-label"><input type="checkbox" checked={completed} onChange={event=>{const done=event.target.checked;if(change(task.id,item=>setTaskDone(item,occurrence,done))&&done)playInteraction('completion')}}/>
         <span className={completed?'checked-item':''}>{task.label}</span></label>
-        <div className="module-meta">{[task.priority&&task.priority!=='Normal'?task.priority+' priority':'',task.category,task.date&&!compact?'Scheduled '+dateTitle(occurrence,{month:'short',day:'numeric'}):'',task.deadline?'Due '+dateTitle(task.deadline,{month:'short',day:'numeric'}):'',task.repeat&&task.repeat!=='none'?repeatLabels[task.repeat]:''].filter(Boolean).join(' · ')}</div>
+        <div className="module-meta">{[parent?'Step of '+parent.label:'',task.estimatedMinutes?task.estimatedMinutes+' min':'',task.priority&&task.priority!=='Normal'?task.priority+' priority':'',task.category,task.date&&!compact?'Scheduled '+dateTitle(occurrence,{month:'short',day:'numeric'}):'',task.deadline?'Due '+dateTitle(task.deadline,{month:'short',day:'numeric'}):'',task.repeat&&task.repeat!=='none'?repeatLabels[task.repeat]:''].filter(Boolean).join(' · ')}</div>
       </div>
       <div className="actions">{task.date&&!compact&&<a className="icon bordered" aria-label={'Open daily plan for '+task.label} href={'#daily-planner/'+occurrence}><ArrowUpRight size={15}/></a>}
         <button className="secondary task-move" type="button" aria-haspopup="dialog" aria-label={'Move '+task.label} onClick={()=>setMoving({id:task.id,date:task.date})}><CalendarDays size={15}/>Move</button>
@@ -154,6 +160,8 @@ export function TasksPage({date}:{date:string}) {
       <div className="module-heading"><div className="segments" aria-label="Task view">
         <button aria-pressed={!board} onClick={()=>setBoard(false)}>List</button><button aria-pressed={board} onClick={()=>setBoard(true)}>Week board</button></div>
         <button className="primary" aria-haspopup="dialog" onClick={()=>edit()}><Plus size={17}/> Add task</button></div>
+      {tasks.some(task=>task.id===addedUrgent&&task.priority==='High'&&!task.done)&&
+        <a className="secondary fit" href={'#ai-assistant/'+date+'/'+addedUrgent}>Re-shuffle today <ArrowUpRight size={15}/></a>}
       <div className="module-filters">
         <label>Search tasks<input type="search" value={query} onChange={event=>setQuery(event.target.value)}/></label>
         <label>Status<select aria-label="Task status" value={filter} onChange={event=>setFilter(event.target.value as Filter)}>{['All','Open','Completed'].map(value=><option key={value}>{value}</option>)}</select></label>

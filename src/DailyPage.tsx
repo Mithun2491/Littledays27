@@ -11,6 +11,7 @@ import {DateControls,PhotoField,PrintButton} from './PlannerUI'
 import {emptyDay,usePlanner,type Day,type DayItem,type Event} from './planner-store'
 import {HabitChecks} from './phase4/GoalsHabits'
 import {moodOptions,setTaskDone,taskDone,taskOccurs} from './phase4/model'
+import {ExplainDay} from './AssistantTools'
 
 const stickers=['🌷','⭐','🌿','☕','📚','🌙','🐈','💌','🎈','🦋']
 const hours=Array.from({length:24},(_,index)=>String(index).padStart(2,'0')+':00')
@@ -55,8 +56,9 @@ export function DailyPage({date,change}:{date:string;change:(date:string)=>void}
     update={(id,patch)=>setDay(current=>({...current,[key]:current[key].map(item=>item.id===id?{...item,...patch}:item)}))}
     remove={id=>setDay(current=>({...current,[key]:current[key].filter(item=>item.id!==id)}))}/>
   const timeline=[
-    ...hours.map(time=>({key:time,time,event:null})),
-    ...events.flatMap(item=>item.event?[{key:item.key,time:item.event.time,event:item.event}]:[]),
+    ...hours.map(time=>({key:time,time,event:null,task:null})),
+    ...events.flatMap(item=>item.event?[{key:item.key,time:item.event.time,event:item.event,task:null}]:[]),
+    ...data.tasks.flatMap(task=>task.scheduledTime&&taskOccurs(task,date)?[{key:'task-'+task.id,time:task.scheduledTime,event:null,task}]:[]),
   ].sort((first,second)=>first.time.localeCompare(second.time))
   const showingHour=(time:string)=>expanded||Boolean(day.schedule[time])||(time>='06:00'&&time<='21:00')
   const eventRow=(event:Event)=><div className="event-row" key={event.id}>
@@ -83,11 +85,14 @@ export function DailyPage({date,change}:{date:string;change:(date:string)=>void}
         {dailyList('priorities','Priorities','priority')}
         <StationerySurface kind="agenda-sheet" className="page-panel daily-timeline" aria-labelledby="daily-timeline-heading">
           <div className="panel-head"><h2 id="daily-timeline-heading">Day timeline</h2><button className="icon bordered no-print" aria-label="Add event" onClick={()=>setEventEditor('new')}><Plus size={19}/></button></div>
+          <ExplainDay date={date}/>
           {eventEditor&&<EventEditor key={eventEditor==='new'?'new':eventEditor.id} date={date} event={eventEditor==='new'?undefined:eventEditor} onClose={()=>setEventEditor(null)}/>}
           <CalendarLabels items={events.filter(item=>!item.event)} labeled/>
           <ol className={'timeline-entries '+(expanded?'timeline-expanded':'')}>
-            {timeline.map(({key,time,event})=>event?<li key={key} className="timeline-entry">
+            {timeline.map(({key,time,event,task})=>event?<li key={key} className="timeline-entry">
               <span className="timeline-time">{time?<time dateTime={time}>{time}</time>:'Anytime'}</span>{eventRow(event)}
+            </li>:task?<li key={key} className="timeline-entry">
+              <time className="timeline-time" dateTime={time}>{time}</time><div><strong>{task.label}</strong>{task.estimatedMinutes&&<p className="muted">{task.estimatedMinutes} min</p>}</div>
             </li>:showingHour(time)&&<li key={key} className={'timeline-entry timeline-hour '+(day.schedule[time]?'':'timeline-empty')}>
               <label className="no-print"><time dateTime={time}>{time}</time><input aria-label={'Schedule at '+time} maxLength={160} value={day.schedule[time]??''} onChange={input=>{const value=input.target.value;setDay(current=>({...current,schedule:{...current.schedule,[time]:value}}))}}/></label>
               {day.schedule[time]&&<p className="print-only">{time} · {day.schedule[time]}</p>}

@@ -36,7 +36,7 @@ export function taskDone(task:Task,date:string) {
   return task.repeat&&task.repeat!=='none'?Boolean(task.completedDates?.includes(date)):task.done
 }
 export function setTaskDone(task:Task,date:string,done:boolean):Task {
-  if(!task.repeat||task.repeat==='none') return {...task,done}
+  if(!task.repeat||task.repeat==='none') return {...task,done,completedOn:done?(todayInEdition()??undefined):undefined}
   const dates=new Set(task.completedDates??[])
   if(done)dates.add(date)
   else dates.delete(date)
